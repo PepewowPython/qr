@@ -19,6 +19,9 @@ Convierte enlaces, números de WhatsApp, redes WiFi y texto en códigos QR. Todo
 qr/
 ├── index.html              Generador
 ├── privacidad.html         Privacidad y condiciones de uso
+├── whatsapp/, wifi/, menu-restaurante/, instagram/, ubicacion/, resenas-google/
+│                           Páginas por caso de uso (generadas)
+├── scripts/generar-paginas.py  Genera las páginas de casos de uso desde index.html
 ├── assets/
 │   ├── css/styles.css      Estilos
 │   ├── js/qr.js            Codificador QR propio (ISO/IEC 18004, modo byte, versiones 1-40)
@@ -32,6 +35,10 @@ qr/
 `assets/js/qr.js` convierte el texto a UTF-8 y lo codifica en modo byte. Elige la versión (tamaño) más pequeña donde cabe el contenido para el nivel de corrección elegido. Calcula la corrección de errores Reed-Solomon en GF(256), intercala los bloques y coloca los patrones de posición, alineación, tiempo, formato y versión. Después prueba las 8 máscaras y se queda con la de menor penalización. Con logo se fuerza el nivel de corrección máximo (H) y el logo tapa como mucho ~4 % del código.
 
 Se validó decodificando con OpenCV códigos de las versiones 1 a 40, en los cuatro niveles de corrección, y los PNG exportados en todas las combinaciones de forma, logo y texto.
+
+## Páginas de casos de uso
+
+Cada carpeta (`whatsapp/`, `wifi/`, …) es una página para una búsqueda concreta, con la pestaña, el ejemplo y el texto del código ya puestos. Se generan con `python3 scripts/generar-paginas.py`. Para añadir una, agrega una entrada a `PAGINAS` con textos propios y vuelve a ejecutarlo. **Si cambias `index.html`, ejecuta el script otra vez** para que las páginas hereden el cambio. Las URL nuevas también deben añadirse al sitemap del repo raíz (`OTRAS_APPS` en `scripts/generar-conversiones.py` de PepewowPython.github.io).
 
 ## Desarrollo local
 

@@ -162,6 +162,16 @@ textarea { resize: vertical; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding: 0 0 1.25rem; color: var(--tinta-2); }
 
+.guide p { max-width: 65ch; color: var(--tinta-2); font-size: var(--step-1); margin-top: 1rem; }
+.steps ol { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: paso; }
+.steps li { counter-increment: paso; border-top: 2px solid var(--tinta); padding-top: 1rem; }
+.steps li::before { content: counter(paso); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 8px; background: var(--cobalto); color: var(--papel); font: 800 1.1rem/1 var(--display); margin-bottom: .9rem; }
+.steps h3 { font-size: var(--step-1); }
+.steps p { margin-top: .4rem; color: var(--tinta-2); }
+.related ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.related a { display: inline-block; padding: .65rem 1.05rem; border: 1.5px solid var(--linea); border-radius: 999px; background: var(--papel); text-decoration: none; font-weight: 600; font-size: var(--step--1); }
+.related a:hover { border-color: var(--cobalto); color: var(--cobalto); }
+
 .foot { max-width: var(--wrap); margin: 4rem auto 0; padding: 2rem 1.5rem 3rem; border-top: 1px solid var(--linea); font-size: var(--step--1); color: var(--tinta-2); }
 .foot nav { display: flex; gap: 1.25rem; margin-top: .5rem; }
 
@@ -185,6 +195,7 @@ textarea { resize: vertical; }
   .top-nav a:not(:last-child) { display: none; }
   .row, .style-grid { grid-template-columns: 1fr; }
   .uses dl { grid-template-columns: 1fr; }
+  .steps ol { grid-template-columns: 1fr; }
   .sticker { transform: rotate(-1.5deg); outline-offset: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {

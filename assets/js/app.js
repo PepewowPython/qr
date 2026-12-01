@@ -264,9 +264,14 @@
       }
     });
 
+    // Las páginas de casos de uso preseleccionan pestaña, ejemplo y texto con atributos en <body>.
+    const d = document.body.dataset;
+    if (d.placeholder) $('#link').placeholder = d.placeholder;
+    if (d.caption) { $('#caption').value = d.caption; state.caption = d.caption; }
     const preset = new URLSearchParams(location.search).get('url');
     if (preset) $('#link').value = preset;
-    render();
+    const tab = d.kind && document.querySelector(`.tabs [data-kind="${d.kind}"]`);
+    if (tab) selectTab(tab); else render();
     document.fonts?.ready.then(() => { if (state.caption) render(); });
   }
 
